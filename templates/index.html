@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pix2Text UI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pix2Text UI</h1>
+            <p class="subtitle">Extract text and LaTeX formulas from images</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p>Drag & drop images here</p>
+                        <p class="or-text">or</p>
+                        <label class="file-input-label">
+                            Browse Files
+                            <input type="file" id="fileInput" multiple accept="image/*" hidden>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="file-list" id="fileList"></div>
+
+                <div class="actions">
+                    <button id="processBtn" class="btn btn-primary" disabled>
+                        Process Images
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary" disabled>
+                        Clear All
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection">
+                <h2>Results</h2>
+                <div id="results"></div>
+            </div>
+        </main>
+
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Processing images...</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
